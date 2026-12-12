@@ -60,6 +60,7 @@ function AppContent({ user }: { user: User | null }) {
             path="/faculty-dashboard/*" 
             element={user?.role === 'faculty' ? <FacultyDashboard user={user} /> : <Navigate to="/" />} 
           />
+          <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </main>
     </div>
@@ -95,9 +96,18 @@ export default function App() {
       }
     };
 
-    supabase.auth.getSession().then(({ data: { session } }) => {
-      void loadUserProfile(session?.user ?? null);
-    });
+    supabase.auth
+      .getSession()
+      .then(({ data: { session } }) => {
+        void loadUserProfile(session?.user ?? null);
+      })
+      .catch((err) => {
+        console.error('Failed to restore auth session:', err);
+        if (active) {
+          setUser(null);
+          setLoading(false);
+        }
+      });
 
     const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
       void loadUserProfile(session?.user ?? null);
