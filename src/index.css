@@ -1,0 +1,120 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Cinzel", Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  body {
+    @apply font-sans antialiased text-gray-900 bg-gray-50 dark:bg-gray-950 dark:text-gray-100 transition-colors duration-300;
+  }
+  button {
+    @apply cursor-pointer;
+  }
+}
+
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes spin-slow-reverse {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+
+/* Global placeholder styling */
+input::placeholder,
+textarea::placeholder {
+  color: currentColor;
+  opacity: 0.42;
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-white/80 backdrop-blur-md border border-white/20 shadow-xl;
+  }
+}
+
+@layer utilities {
+  .animate-marquee {
+    animation: marquee 18s linear infinite;
+  }
+
+  .animate-spin-slow {
+    animation: spin-slow 90s linear infinite;
+  }
+
+  .animate-spin-slow-reverse {
+    animation: spin-slow-reverse 110s linear infinite;
+  }
+
+  .clip-chamfer {
+    clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .animate-spin-slow,
+    .animate-spin-slow-reverse,
+    .animate-marquee {
+      animation: none !important;
+    }
+  }
+  
+  @keyframes starburst {
+    0% { transform: scale(1) rotate(0deg); }
+    50% { transform: scale(1.1) rotate(5deg); }
+    100% { transform: scale(1) rotate(0deg); }
+  }
+  .animate-starburst {
+    animation: starburst 0.8s ease-in-out infinite;
+  }
+  
+  @keyframes wiggle {
+    0%, 100% { transform: rotate(0deg); }
+    25% { transform: rotate(-10deg); }
+    75% { transform: rotate(10deg); }
+  }
+  .animate-wiggle {
+    animation: wiggle 0.4s ease-in-out;
+  }
+  
+  @keyframes intense-blink {
+    0%, 100% {
+      opacity: 1;
+      transform: scale(1.3);
+      box-shadow: 0 0 15px currentColor, 0 0 25px currentColor;
+    }
+    50% {
+      opacity: 0.2;
+      transform: scale(0.8);
+      box-shadow: 0 0 5px currentColor;
+    }
+  }
+  .animate-intense-blink {
+    animation: intense-blink 0.5s ease-in-out infinite;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
